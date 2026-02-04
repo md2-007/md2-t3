@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MD2 - معرض ومتجر فني</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+            color: #333;
+            min-height: 100vh;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            background: linear-gradient(135deg, #56CCF2 0%, #2F80ED 100%);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            z-index: 100;
+            padding: 20px 0;
+        }
+
+        .header-content {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .logo {
+            font-size: 2em;
+            font-weight: 700;
+            color: white;
+            cursor: pointer;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            padding: 12px 24px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .nav-btn-primary {
+            background-color: #fff;
+            color: #2F80ED;
+        }
+
+        .nav-btn-primary:hover {
+            background-color: #f0f0f0;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+
+        .nav-btn-secondary {
+            background-color: #e60023;
+            color: white;
+        }
+
+        .nav-btn-secondary:hover {
+            background-color: #ad081b;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(230, 0, 35, 0.4);
+        }
+
+        .hero-section {
+            background: linear-gradient(135deg, #56CCF2 0%, #2F80ED 100%);
+            padding: 60px 20px;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120"><path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" fill="rgba(255,255,255,0.1)"/></svg>') no-repeat center;
+            background-size: cover;
+            opacity: 0.3;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero-title {
+            font-size: 3em;
+            font-weight: 800;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero-subtitle {
+            font-size: 1.3em;
+            margin-bottom: 30px;
+            opacity: 0.95;
+        }
+
+        .hero-btn {
+            background: white;
+            color: #2F80ED;
+            padding: 15px 40px;
+            border-radius: 30px;
+            font-size: 1.1em;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+
+        .hero-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(0,0,0,0.4);
+        }
+
+        .social-bar {
+            background: white;
+            padding: 25px;
+            text-align: center;
+            border-bottom: 2px solid #f0f0f0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .social-title {
+            font-size: 1.2em;
+            font-weight: 700;
+            color: #2F80ED;
+            margin-bottom: 15px;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .social-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 24px;
+            background: linear-gradient(135deg, #56CCF2 0%, #2F80ED 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 15px;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(86, 204, 242, 0.3);
+        }
+
+        .social-link:hover {
+            box-shadow: 0 6px 25px rgba(86, 204, 242, 0.5);
+            transform: translateY(-3px);
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5em;
+            font-weight: 800;
+            color: #2F80ED;
+            margin-bottom: 40px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .gallery {
+            column-count: 5;
+            column-gap: 20px;
+            padding: 20px 0;
+        }
+
+        @media (max-width: 1400px) {
+            .gallery {
+                column-count: 4;
+            }
+        }
+
+        @media (max-width: 1100px) {
+            .gallery {
+                column-count: 3;
+            }
+            .hero-title {
+                font-size: 2.2em;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .gallery {
+                column-count: 2;
+            }
+            .hero-title {
+                font-size: 1.8em;
+            }
+            .hero-subtitle {
+                font-size: 1.1em;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .gallery {
+                column-count: 1;
+            }
+            .hero-title {
+                font-size: 1.5em;
+            }
+        }
+
+        .pin-card {
+            break-inside: avoid;
+            margin-bottom: 20px;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .pin-card:hover {
+            transform: scale(1.03);
+            box-shadow: 0 12px 35px rgba(0,0,0,0.2);
+        }
+
+        .pin-image {
+            width: 100%;
+            display: block;
+            border-radius: 20px 20px 0 0;
+            object-fit: cover;
+        }
+
+        .pin-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(180deg, rgba(86,204,242,0.4) 0%, rgba(0,0,0,0) 50%, rgba(47,128,237,0.6) 100%);
+            opacity: 0;
+            transition: opacity 0.3s;
+            border-radius: 20px 20px 0 0;
+        }
+
+        .pin-card:hover .pin-overlay {
+            opacity: 1;
+        }
+
+        .pin-info {
+            padding: 15px;
+            background: white;
+        }
+
+        .pin-creator {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .creator-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #56CCF2 0%, #2F80ED 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 16px;
+            box-shadow: 0 2px 10px rgba(86, 204, 242, 0.4);
+        }
+
+        .creator-name {
+            font-size: 14px;
+            font-weight: 700;
+            color: #2F80ED;
+        }
+
+        footer {
+            background: linear-gradient(135deg, #56CCF2 0%, #2F80ED 100%);
+            padding: 50px 20px;
+            text-align: center;
+            margin-top: 60px;
+            color: white;
+        }
+
+        footer p {
+            font-size: 15px;
+            margin: 8px 0;
+            opacity: 0.95;
+        }
+
+        footer p strong {
+            font-weight: 700;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 25px;
+            padding: 40px;
+            max-width: 550px;
+            width: 90%;
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.4);
+            position: relative;
+            animation: slideIn 0.4s ease;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(-80px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: #f0f0f0;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 24px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #2F80ED;
+            font-weight: bold;
+        }
+
+        .modal-close:hover {
+            background: #2F80ED;
+            color: white;
+            transform: rotate(90deg);
+        }
+
+        .modal-title {
+            font-size: 2em;
+            font-weight: 800;
+            background: linear-gradient(135deg, #56CCF2 0%, #2F80ED 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .modal-text {
+            color: #555;
+            font-size: 16px;
+            line-height: 1.8;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 700;
+            color: #2F80ED;
+            margin-bottom: 10px;
+            font-size: 15px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 15px;
+            font-size: 16px;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #2F80ED;
+            box-shadow: 0 0 0 4px rgba(47, 128, 237, 0.1);
+        }
+
+        .form-input::placeholder {
+            color: #aaa;
+        }
+
+        .form-textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #56CCF2 0%, #2F80ED 100%);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 6px 20px rgba(86, 204, 242, 0.4);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(86, 204, 242, 0.5);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .success-message {
+            display: none;
+            background: #4CAF50;
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            margin-top: 20px;
+            font-weight: 600;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        .error-message {
+            display: none;
+            background: #f44336;
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            margin-top: 20px;
+            font-weight: 600;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .info-icon {
+            display: inline-block;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #56CCF2 0%, #2F80ED 100%);
+            border-radius: 50%;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            box-shadow: 0 6px 20px rgba(86, 204, 242, 0.4);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <span>🎨</span>
+                <span>MD2</span>
+            </div>
+            <div class="nav-links">
+                <button class="nav-btn nav-btn-primary" id="infoBtn">معلومات</button>
+                <button class="nav-btn nav-btn-secondary" id="purchaseBtn">اطلب الآن 🛒</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="hero-section">
+        <div class="hero-content">
+            <h1 class="hero-title">✨ مرحبًا بك في عالم الفن ✨</h1>
+            <p class="hero-subtitle">رسم يدوي احترافي وتصاميم مميزة على الملابس - نحول أفكارك إلى واقع فني</p>
+            <button class="hero-btn" id="heroBtn">ابدأ طلبك الآن</button>
+        </div>
+    </div>
+
+    <div class="social-bar">
+        <h3 class="social-title">📱 تابعنا على منصات التواصل</h3>
+        <div class="social-links">
+            <a href="https://www.instagram.com/md2__007?igsh=MWluMXVjc2YzaXU1MQ==" class="social-link" target="_blank">
+                📷 Instagram
+            </a>
+            <a href="https://www.facebook.com/share/1AM1gbvSsd/" class="social-link" target="_blank">
+                👤 Facebook
+            </a>
+            <a href="https://www.tiktok.com/@m_md2_?_r=1&_t=ZS-92TJgQI5BXk" class="social-link" target="_blank">
+                🎵 TikTok
+            </a>
+            <a href="mailto:majidoed9@gmail.com" class="social-link">
+                ✉️ Email
+            </a>
+        </div>
+    </div>
+
+    <div class="container">
+        <h2 class="section-title">🎨 معرض الأعمال الفنية</h2>
+        <div class="gallery">
+            <!-- الصور الأصلية من موقعك (10 صور) -->
+            <div class="pin-card">
+                <img src="https://i.imgur.com/7yXSG2p.jpeg" class="pin-image" alt="عمل فني">
+                <div class="pin-overlay"></div>
+                <div class="pin-info">
+                    <div class="pin-creator">
+                        <div class="creator-avatar">M</div>
+                        <span class="creator-name">MD2</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pin-card">
+                <img src="https://i.imgur.com/F6Bduv2.jpeg" class="pin-image" alt="عمل فني">
+                <div class="pin-overlay"></div>
+                <div class="pin-info">
+                    <div class="pin-creator">
+                        <div class="creator-avatar">M</div>
+                        <span class="creator-name">MD2</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pin-card">
+                <img src="https://i.imgur.com/APvp6iD.jpeg" class="pin-image" alt="عمل فني">
+                <div class="pin-overlay"></div>
+                <div class="pin-info">
+                    <div class="pin-creator">
+                        <div class="creator-avatar">M</div>
+                        <span class="creator-name">MD2</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pin-card">
+                <img src="https://i.imgur.com/FT2mA9k.jpeg" class="pin-image" alt="عمل فني">
+                <div class="pin-overlay"></div>
+                <div class="pin-info">
+                    <div class="pin-creator">
+                        <div class="creator-avatar">M</div>
+                        <span class="creator-name">MD2</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pin-card">
+                <img src="https://i.imgur.com/ZO056T0.jpeg" class="pin-image" alt="عمل فني">
+                <div class="pin-overlay"></div>
+                <div class="pin-info">
+                    <div class="pin-creator">
+                        <div class="creator-avatar">M</div>
+                        <span class="creator-name">MD2</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pin-card">
+                <img src="https://i.imgur.com/Y4AyAZy.jpeg" class="pin-image" alt="عمل فني">
+                <div class="pin-overlay"></div>
+                <div class="pin-info">
+                    <div class="pin-creator">
+                        <div class="creator-avatar">M</div>
+                        <span class="creator-name">MD2</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pin-card">
+                <img src="https://i.imgur.com/j9XhQqB.jpeg" class="pin-image" alt="عمل فني">
+                <div class="pin-overlay"></div>
+                <div class="pin-info">
+                    <div class="pin-creator">
+                        <div class="creator-avatar">M</div>
+                        <span class="creator-name">MD2</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pin-card">
+                <img src="https://i.imgur.com/05eGgHo.jpeg" class="pin-image" alt="عمل فني">
+                <div class="pin-overlay"></div>
+                <div class="pin-info">
+                    <div class="pin-creator">
+                        <div class="creator-avatar">M</div>
+                        <span class="creator-name">MD2</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pin-card">
+                <img src="https://i.imgur.com/e59PQsB.jpeg" class="pin-image" alt="عمل فني">
+                <div class="pin-overlay"></div>
+                <div class="pin-info">
+                    <div class="pin-creator">
+                        <div class="creator-avatar">M</div>
+                        <span class="creator-name">MD2</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pin-card">
+                <img src="https://i.imgur.com/3kTLA6D.jpeg" class="pin-image" alt="عمل فني">
+                <div class="pin-overlay"></div>
+                <div class="pin-info">
+                    <div class="pin-creator">
+                        <div class="creator-avatar">M</div>
+                        <span class="creator-name">MD2</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- صورك الجديدة بدلاً من الصور التي كنت أضفتها (10 صور) -->
+            <div class="pin-card">
+                <img src="https://i.imgur.com/SNQE0DL.jpeg" class="pin-image" alt="عمل فني MD2">
+                <div class="pin-overlay"></div>
+                <div class="pin-info">
+                    <div class="pin-creator">
+                        <div class="creator-avatar">M</div>
+                        <span class="creator-name">MD2</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pin-card">
+                <img src="https://i.imgur.com/0EXT1QX.jpeg" class="pin-image" alt="عمل فني MD2">
+                <div class="pin-overlay"></div>
+                <div class="pin-info">
+                    <div class="pin-creator">
+                        <div class="creator-avatar">M</div>
+                        <span class="creator-name">MD2</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pin-card">
+                <img src="https://i.imgur.com/XwYggB3.jpeg" class="pin-image" alt="عمل فني MD2">
+                <div class="pin-overlay"></div>
+                <div class="pin-info">
+                    <div class="pin-creator">
+                        <div class="creator-avatar">M</div>
+                        <span class="creator-name">MD2</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pin-card">
+                <img src="https://i.imgur.com/wfuenMF.jpeg" class="pin-image" alt="عمل فني MD2">
+                <div class="pin-overlay"></div>
+                <div class="pin-info">
+                    <div class="pin-creator">
+                        <div class="creator-avatar">M</div>
+                        <span class="creator-name">MD2</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pin-card">
+                <img src="https://i.imgur.com/lLroH8X.jpeg" class="pin-image" alt="عمل فني MD2">
+                <div class="pin-overlay"></div>
+                <div class="pin-info">
+                    <div class="pin-creator">
+                        <div class="creator-avatar">M</div>
+                        <span class="creator-name">MD2</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pin-card">
+                <img src="https://i.imgur.com/7gNXpBw.jpeg" class="pin-image" alt="عمل فني MD2">
+                <div class="pin-overlay"></div>
+                <div class="pin-info">
+                    <div class="pin-creator">
+                        <div class="creator-avatar">M</div>
+                        <span class="creator-name">MD2</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pin-card">
+                <img src="https://i.imgur.com/VHPD4wP.jpeg" class="pin-image" alt="عمل فني MD2">
+                <div class="pin-overlay"></div>
+                <div class="pin-info">
+                    <div class="pin-creator">
+                        <div class="creator-avatar">M</div>
+                        <span class="creator-name">MD2</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pin-card">
+                <img src="https://i.imgur.com/lYYfQwr.jpeg" class="pin-image" alt="عمل فني MD2">
+                <div class="pin-overlay"></div>
+                <div class="pin-info">
+                    <div class="pin-creator">
+                        <div class="creator-avatar">M</div>
+                        <span class="creator-name">MD2</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pin-card">
+                <img src="https://i.imgur.com/VZcCOYQ.jpeg" class="pin-image" alt="عمل فني MD2">
+                <div class="pin-overlay"></div>
+                <div class="pin-info">
+                    <div class="pin-creator">
+                        <div class="creator-avatar">M</div>
+                        <span class="creator-name">MD2</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pin-card">
+                <img src="https://i.imgur.com/3Ael0Tl.jpeg" class="pin-image" alt="عمل فني MD2">
+                <div class="pin-overlay"></div>
+                <div class="pin-info">
+                    <div class="pin-creator">
+                        <div class="creator-avatar">M</div>
+                        <span class="creator-name">MD2</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p><strong>🎨 MD2 - معرض ومتجر فني</strong></p>
+        <p>نحول أفكارك إلى أعمال فنية مميزة</p>
+        <p><strong>⚠️ للطلب، يُرجى ملء النموذج أو التواصل عبر منصات التواصل الاجتماعي</strong></p>
+        <p style="margin-top: 20px; opacity: 0.8;">© 2024 MD2 - جميع الحقوق محفوظة</p>
+    </footer>
+
+    <!-- Modal معلومات -->
+    <div class="modal" id="infoModal">
+        <div class="modal-content">
+            <button class="modal-close" id="closeInfo">×</button>
+            <div style="text-align: center;">
+                <div class="info-icon">🎨</div>
+            </div>
+            <h2 class="modal-title">خدماتي الفنية</h2>
+            <p class="modal-text">
+                مختص في الرسم اليدوي على الورق، وأقدّم أيضًا خدمة الرسم والتصميم على التيشيرتات والملابس. أشتغل على طلبات خاصة حسب ذوق الزبون، سواء رسومات فنية، بورتريه، أو تصاميم مميزة للّبس اليومي.
+            </p>
+        </div>
+    </div>
+
+    <!-- Modal الشراء -->
+    <div class="modal" id="purchaseModal">
+        <div class="modal-content">
+            <button class="modal-close" id="closePurchase">×</button>
+            <div style="text-align: center;">
+                <div class="info-icon">🛒</div>
+            </div>
+            <h2 class="modal-title">اطلب عملك الفني</h2>
+            <p class="modal-text">
+                املأ النموذج أدناه وسنتواصل معك قريبًا لتنفيذ طلبك
+            </p>
+            
+            <form id="purchaseForm">
+                <div class="form-group">
+                    <label class="form-label">الاسم الكامل *</label>
+                    <input type="text" name="from_name" class="form-input" placeholder="أدخل اسمك الكامل" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">رقم الهاتف *</label>
+                    <input type="tel" name="phone" class="form-input" placeholder="0555 123 456" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">البريد الإلكتروني (اختياري)</label>
+                    <input type="email" name="email" class="form-input" placeholder="example@email.com">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">نوع العمل المطلوب *</label>
+                    <select name="service_type" class="form-input" required>
+                        <option value="">اختر نوع العمل</option>
+                        <option value="رسم يدوي على ورق">رسم يدوي على ورق</option>
+                        <option value="تصميم على تيشيرت">تصميم على تيشيرت</option>
+                        <option value="تصميم على ملابس أخرى">تصميم على ملابس أخرى</option>
+                        <option value="بورتريه">بورتريه</option>
+                        <option value="أخرى">أخرى</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">تفاصيل الطلب *</label>
+                    <textarea name="message" class="form-input form-textarea" placeholder="اشرح لنا تفاصيل العمل الذي تريده..." required></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn" id="submitBtn">📤 إرسال الطلب</button>
+
+                <div class="success-message" id="successMessage">
+                    ✅ تم إرسال طلبك بنجاح! سنتواصل معك قريبًا.
+                </div>
+
+                <div class="error-message" id="errorMessage">
+                    ❌ عذراً، حدث خطأ في الإرسال. يرجى المحاولة مرة أخرى أو التواصل معنا مباشرة.
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- EmailJS Script -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script>
+        (function() {
+            'use strict';
+            
+            // إعدادات EmailJS
+            const EMAILJS_PUBLIC_KEY = '6v0uTK1N2Rm8F334e';
+            const EMAILJS_SERVICE_ID = 'service_Md2';
+            const EMAILJS_TEMPLATE_ID = 'template_lpjdkbi';
+            
+            // تهيئة EmailJS
+            emailjs.init(EMAILJS_PUBLIC_KEY);
+
+            // العناصر
+            const infoBtn = document.getElementById('infoBtn');
+            const purchaseBtn = document.getElementById('purchaseBtn');
+            const heroBtn = document.getElementById('heroBtn');
+            const closeInfo = document.getElementById('closeInfo');
+            const closePurchase = document.getElementById('closePurchase');
+            const infoModal = document.getElementById('infoModal');
+            const purchaseModal = document.getElementById('purchaseModal');
+            const purchaseForm = document.getElementById('purchaseForm');
+            const submitBtn = document.getElementById('submitBtn');
+            const successMessage = document.getElementById('successMessage');
+            const errorMessage = document.getElementById('errorMessage');
+
+            // فتح نافذة المعلومات
+            function openInfoModal() {
+                infoModal.classList.add('active');
+            }
+
+            // إغلاق نافذة المعلومات
+            function closeInfoModal() {
+                infoModal.classList.remove('active');
+            }
+
+            // فتح نافذة الشراء
+            function openPurchaseModal() {
+                purchaseModal.classList.add('active');
+            }
+
+            // إغلاق نافذة الشراء
+            function closePurchaseModal() {
+                purchaseModal.classList.remove('active');
+                purchaseForm.reset();
+                successMessage.classList.remove('show');
+                errorMessage.classList.remove('show');
+            }
+
+            // الأزرار
+            infoBtn.addEventListener('click', openInfoModal);
+            purchaseBtn.addEventListener('click', openPurchaseModal);
+            heroBtn.addEventListener('click', openPurchaseModal);
+            closeInfo.addEventListener('click', closeInfoModal);
+            closePurchase.addEventListener('click', closePurchaseModal);
+
+            // إغلاق عند الضغط على الخلفية
+            infoModal.addEventListener('click', function(e) {
+                if (e.target === infoModal) {
+                    closeInfoModal();
+                }
+            });
+
+            purchaseModal.addEventListener('click', function(e) {
+                if (e.target === purchaseModal) {
+                    closePurchaseModal();
+                }
+            });
+
+            // إرسال النموذج
+            purchaseForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // إخفاء الرسائل
+                successMessage.classList.remove('show');
+                errorMessage.classList.remove('show');
+                
+                // تعطيل الزر
+                submitBtn.disabled = true;
+                submitBtn.textContent = '⏳ جاري الإرسال...';
+                
+                // إرسال البريد
+                emailjs.sendForm(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, purchaseForm)
+                    .then(function() {
+                        successMessage.classList.add('show');
+                        submitBtn.disabled = false;
+                        submitBtn.textContent = '📤 إرسال الطلب';
+                        
+                        setTimeout(function() {
+                            closePurchaseModal();
+                        }, 3000);
+                    })
+                    .catch(function(error) {
+                        console.error('Error:', error);
+                        errorMessage.classList.add('show');
+                        submitBtn.disabled = false;
+                        submitBtn.textContent = '📤 إرسال الطلب';
+                    });
+            });
+
+            // تأثير التمرير
+            window.addEventListener('scroll', function() {
+                const header = document.querySelector('header');
+                if (window.scrollY > 50) {
+                    header.style.boxShadow = '0 6px 30px rgba(0,0,0,0.2)';
+                } else {
+                    header.style.boxShadow = '0 4px 20px rgba(0,0,0,0.15)';
+                }
+            });
+        })();
+    </script>
+</body>
+</html>
